@@ -1,0 +1,10 @@
+{
+	"optOut": false,
+	"lastUpdateCheck": 1788018218806,
+	"update": {
+		"latest": "3.8.50",
+		"current": "3.8.49",
+		"type": "patch",
+		"name": "omniroute"
+	}
+}

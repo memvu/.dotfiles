@@ -62,7 +62,6 @@ return {
         'WhoIsSethDaniel/mason-tool-installer.nvim',
         opts = {
           ensure_installed = {
-            'markdownlint',
             'typstyle', -- for typst
           },
         },
