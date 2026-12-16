@@ -1,6 +1,7 @@
 README.md
 Brewfile
 .git
+^\.omp$
 setup.sh
 .stow-local-ignore
 firewatch.jpg
