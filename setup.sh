@@ -7,6 +7,17 @@ echo "Installing Homebrew..."
 echo "Installing apps..."
 cd ~/.dotfiles && brew bundle
 
+# configuring omp
+omp_agent="$HOME/.omp/agent"
+if command -v omp >/dev/null && [ ! -e "$omp_agent/config.yml" ]; then
+    echo "Restoring OMP settings..."
+    mkdir -p "$omp_agent" || exit 1
+    install -m 600 "$HOME/.dotfiles/omp-config.yml" "$omp_agent/config.yml" || exit 1
+    if [ ! -e "$omp_agent/AGENTS.md" ]; then
+        cp "$HOME/.dotfiles/.omp/agent/AGENTS.md" "$omp_agent/AGENTS.md" || exit 1
+    fi
+fi
+
 # echo "Installing sdkman"
 # curl -s "https://get.sdkman.io" | bash
 # source "$HOME/.sdkman/bin/sdkman-init.sh"
@@ -23,7 +34,7 @@ echo "Installing tmux plugins..."
 if [ ! -d "$HOME/.config/tmux/plugins/tpm/.git" ]; then
     git clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
 fi
-# TPM treats an existing plugin directory as installed, even when it is empty.
+# configuring tmux
 for plugin_dir in "$HOME/.config/tmux/plugins/"*; do
     [ -d "$plugin_dir" ] || continue
     [ "$plugin_dir" = "$HOME/.config/tmux/plugins/tpm" ] && continue

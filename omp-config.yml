@@ -1,0 +1,24 @@
+symbolPreset: unicode
+composer:
+  shape: borderless
+theme:
+  dark: dark-aurora
+update:
+  auto: true
+setupVersion: 3
+modelRoles:
+  default: openai-codex/gpt-6.3-astra:low
+statusLine:
+  preset: custom
+  separator: none
+  transparent: true
+  sessionAccent: false
+  contextLine: off
+  showHookStatus: true
+  leftSegments:
+    - model
+    - path
+    - git
+  rightSegments:
+    - usage
+    # - context_pct
